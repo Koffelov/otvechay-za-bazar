@@ -1,0 +1,151 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="color-scheme" content="dark">
+  <title>Отвечай за базар · Бета</title>
+  <link rel="icon" href="/icon.ico">
+  <link rel="stylesheet" href="/panel.css">
+  <script src="/panel.js" defer></script>
+</head>
+<body>
+  <svg class="symbols" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+    <symbol id="i-pause" viewBox="0 0 24 24"><path d="M8 5v14m8-14v14" stroke-width="3"/></symbol>
+    <symbol id="i-play" viewBox="0 0 24 24"><path d="M6 4v16l13-8z" fill="currentColor"/></symbol>
+    <symbol id="i-ok" viewBox="0 0 24 24"><path d="m4 12 5 5L20 6" stroke-width="2.5"/></symbol>
+    <symbol id="i-x" viewBox="0 0 24 24"><path d="M6 6l12 12M6 18 18 6"/></symbol>
+    <symbol id="i-fast" viewBox="0 0 24 24"><path d="m3 5 9 7-9 7zm9 0 9 7-9 7z"/></symbol>
+    <symbol id="i-signal" viewBox="0 0 24 24"><path d="M3 10v4m4.5-8v12M12 3v18m4.5-13v8M21 10v4" stroke-width="2.3"/></symbol>
+    <symbol id="i-stats" viewBox="0 0 24 24"><path d="M4 20h16M6 16v-6m6 6V4m6 12V8" stroke-width="2.1"/></symbol>
+    <symbol id="i-refresh" viewBox="0 0 24 24"><path d="M3 11a9 9 0 1 1 2.5 7M3 5v6h6"/></symbol>
+    <symbol id="i-display" viewBox="0 0 24 24"><rect x="2" y="4" width="20" height="13" rx="2.5"/><path d="M12 17v4m-5 0h10"/></symbol>
+    <symbol id="i-copy" viewBox="0 0 24 24"><rect x="8" y="8" width="13" height="13" rx="2.5"/><path d="M4 16q-1 0-1-2V5q0-2 2-2h9q2 0 2 1"/></symbol>
+    <symbol id="i-view" viewBox="0 0 24 24"><path d="M1.5 12q4-7.5 10.5-7.5T22.5 12q-4 7.5-10.5 7.5T1.5 12Z"/><circle cx="12" cy="12" r="3.3"/></symbol>
+    <symbol id="i-mute" viewBox="0 0 24 24"><path d="M3 9h4l5-5v16l-5-5H3zm13 1 5 5m-5 0 5-5"/></symbol>
+    <symbol id="i-off" viewBox="0 0 24 24"><path d="M12 2v10m5-7a9 9 0 1 1-10 0"/></symbol>
+    <symbol id="i-help" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9.5"/><path d="M9 9a3 3 0 1 1 5 2.2q-2 1.2-2 2.5"/><circle cx="12" cy="17" r=".55" fill="currentColor"/></symbol>
+  </svg>
+
+  <div class="shell" id="app">
+    <header>
+      <svg class="mark" viewBox="0 0 44 44" aria-hidden="true">
+        <path fill="currentColor" d="M10 3h24a8 8 0 0 1 8 8v17a8 8 0 0 1-8 8H19l-9 6q-2 1-2-1v-5.3A8 8 0 0 1 2 28V11a8 8 0 0 1 8-8Z"/>
+        <path fill="#141618" d="M19 11h6l-.8 11h-4.4Z"/><circle cx="22" cy="27.25" r="2.7" fill="#141618"/>
+      </svg>
+      <h1>Отвечай за базар</h1>
+      <span class="beta">Бета</span>
+      <span class="version">v0.1.0-beta.1</span>
+      <span class="privacy"><svg><use href="#i-mute"/></svg> Без записи и звука</span>
+      <a class="quiet" href="/help" target="_blank" rel="noopener" id="manual" aria-label="Справка">
+        <svg><use href="#i-help"/></svg><span>Справка</span>
+      </a>
+      <button class="quiet" id="quit" aria-label="Завершить приложение" disabled>
+        <svg><use href="#i-off"/></svg><span>Выйти</span>
+      </button>
+    </header>
+
+    <main>
+      <section class="card controls" aria-label="Управление">
+        <div class="source" id="source">
+          <div class="signal"><svg><use href="#i-signal"/></svg></div>
+          <div class="source-info" aria-live="polite">
+            <div class="source-line">
+              <h2>Читаю чат</h2>
+              <span class="connection" id="connection">Проверяем</span>
+            </div>
+            <p id="connectionHint">Ищем распознавание речи на этом компьютере.</p>
+          </div>
+          <button class="outline" id="pause" disabled><svg><use href="#i-pause"/></svg><span>Пауза</span></button>
+        </div>
+        <div class="activity">
+          <div id="idle">
+            <h2 id="idleTitle">Ждём обещание</h2>
+            <p>Пример фразы <q id="example">Через десять секунд вернусь</q></p>
+            <div class="actions">
+              <div class="test-group">
+                <button id="test" class="primary" disabled><svg><use href="#i-play"/></svg>Тестовая фраза</button>
+                <select id="duration" aria-label="Срок тестового обещания" autocomplete="off">
+                  <option value="10">10 сек</option>
+                  <option value="300">5 мин</option>
+                </select>
+              </div>
+              <label class="switch">
+                <input type="checkbox" id="public" role="switch" autocomplete="off" disabled>
+                <span>Показать тест в OBS</span>
+              </label>
+            </div>
+          </div>
+          <div id="ticket" hidden>
+            <div class="ticket-line">
+              <h2 id="ticketTitle"></h2>
+              <span id="overdue" hidden></span>
+            </div>
+            <p id="timer"></p>
+            <div class="actions">
+              <button id="done" class="primary"><svg><use href="#i-ok"/></svg>Выполнено</button>
+              <button id="cancel" class="outline"><svg><use href="#i-x"/></svg>Отменить</button>
+              <button id="skip" class="quiet" title="Пример с обещанием на 5 минут и просрочкой 840 %"><svg><use href="#i-fast"/></svg>Перемотать до 47 мин</button>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section class="card stats" aria-label="Статистика за эфир">
+        <div class="section-line">
+          <h2><svg><use href="#i-stats"/></svg>За этот эфир</h2>
+          <button id="reset" class="quiet" disabled><svg><use href="#i-refresh"/></svg>Новый эфир</button>
+        </div>
+        <dl>
+          <div><dt>Всего чеков</dt><dd id="total">—</dd></div>
+          <div><dt>В срок</dt><dd id="ontime">—</dd></div>
+          <div><dt>Просрочено</dt><dd id="late">—</dd></div>
+        </dl>
+      </section>
+
+      <section class="card obs" aria-label="Адрес источника OBS">
+        <div class="section-line">
+          <h2><svg><use href="#i-display"/></svg>Оверлей OBS</h2>
+          <span class="dimensions">480 × 720</span>
+          <button id="help" class="quiet"><svg><use href="#i-help"/></svg>Как подключить</button>
+        </div>
+        <div class="copy-field">
+          <input type="text" id="address" readonly aria-label="Адрес для источника Браузер">
+          <button id="copy" aria-label="Скопировать адрес"><svg><use href="#i-copy"/></svg><span>Копировать</span></button>
+        </div>
+      </section>
+
+      <section class="preview card" aria-label="Предпросмотр чека">
+        <div class="section-line">
+          <h2><svg><use href="#i-view"/></svg>Предпросмотр</h2>
+          <span id="kind">Пример</span>
+        </div>
+        <div class="stage">
+          <iframe title="Предпросмотр кассового чека" src="/overlay?preview=1" tabindex="-1"></iframe>
+        </div>
+        <p id="previewHint">В ожидании чека в OBS ничего не видно.</p>
+      </section>
+    </main>
+  </div>
+  <section id="closed" hidden>
+    <h2>Приложение завершено</h2>
+    <p>Эту вкладку можно закрыть.</p>
+  </section>
+
+  <dialog id="dialog" aria-labelledby="dialogTitle" aria-describedby="description">
+    <h2 id="dialogTitle"></h2>
+    <p id="description"></p>
+    <ol id="instructions" hidden>
+      <li>Скопируйте адрес оверлея в панели.</li>
+      <li>В OBS добавьте в нужную сцену источник «Браузер». Оставьте «Локальный файл» выключенным.</li>
+      <li>Вставьте адрес, установите ширину 480 и высоту 720. Фон прозрачный.</li>
+      <li>Пример виден только здесь. Для проверки в OBS перед запуском теста включите «Показать тест в OBS». Зрители этой сцены тоже увидят чек.</li>
+    </ol>
+    <div class="actions">
+      <button id="dismiss" class="outline" autofocus>Отмена</button>
+      <button id="confirm" class="primary"></button>
+    </div>
+  </dialog>
+  <div id="notice" role="status" hidden></div>
+</body>
+</html>

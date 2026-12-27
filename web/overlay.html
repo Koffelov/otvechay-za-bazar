@@ -1,0 +1,68 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Отвечай за базар · Чек</title>
+  <link rel="icon" href="/icon.ico">
+  <link rel="stylesheet" href="/receipt.css">
+  <script defer src="/receipt.js"></script>
+</head>
+<body>
+  <main id="stage" hidden>
+    <article id="receipt">
+      <svg class="grain" width="420" height="648" aria-hidden="true">
+        <filter id="fibres" x="0%" y="0%" width="100%" height="100%">
+          <feTurbulence type="fractalNoise" baseFrequency=".68 .87" numOctaves="3" seed="14"/>
+          <feColorMatrix type="saturate" values="0"/>
+        </filter>
+        <rect width="100%" height="100%" filter="url(#fibres)"/>
+      </svg>
+
+      <header>
+        <span>№ <span id="serial"></span></span>
+        <span id="badge" hidden></span>
+        <span id="status"></span>
+      </header>
+      <svg class="brand" viewBox="0 0 360 56" role="img" aria-label="Отвечай за базар">
+        <path d="M12 5H43Q52 5 52 14V33Q52 42 43 42H25L11 52V42Q3 41 3 33V14Q3 5 12 5Z"
+              fill="#c2f672" stroke="currentColor" stroke-width="4" stroke-linejoin="round"/>
+        <path fill="currentColor" d="M23 12H32L30.4 27H24.6Z"/>
+        <circle fill="currentColor" cx="27.5" cy="33" r="3.7"/>
+        <text x="66" y="41" textLength="293" lengthAdjust="spacingAndGlyphs">ОТВЕЧАЙ ЗА БАЗАР</text>
+      </svg>
+
+      <div class="row limit">
+        <span>Обещано</span><i></i><strong id="limit"></strong>
+      </div>
+      <div class="caption">Прошло</div>
+      <svg class="clock" viewBox="0 0 360 120">
+        <text id="clock" x="180" y="104" text-anchor="middle" textLength="328" lengthAdjust="spacingAndGlyphs"></text>
+      </svg>
+      <div class="meter" aria-hidden="true"><div id="fill"></div></div>
+      <div class="row result">
+        <span id="label"></span><i></i><strong id="value"></strong>
+      </div>
+
+      <svg class="seal" viewBox="0 0 360 92">
+        <filter id="ink">
+          <feTurbulence type="fractalNoise" baseFrequency=".44" numOctaves="3" seed="30"/>
+          <feColorMatrix values="0 0 0 0 0   0 0 0 0 0   0 0 0 0 0   8 0 0 0 -2" result="spots"/>
+          <feComposite in="SourceGraphic" in2="spots" operator="in"/>
+        </filter>
+        <g filter="url(#ink)">
+          <g stroke="currentColor" fill="none">
+            <rect x="5" y="6" width="350" height="80" rx="6" stroke-width="5"/>
+            <rect x="12" y="13" width="336" height="66" rx="2" stroke-width="1.8"/>
+          </g>
+          <text id="stamp" x="180" y="63" text-anchor="middle" textLength="314" lengthAdjust="spacingAndGlyphs"></text>
+        </g>
+      </svg>
+      <footer>
+        <div class="barcode" aria-hidden="true"></div>
+        Слова возврату не подлежат
+      </footer>
+    </article>
+  </main>
+</body>
+</html>
